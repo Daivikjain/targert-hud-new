@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "targethud",
+  "version": "${version}",
+  "name": "Target HUD",
+  "description": "Target HUD shows a sleek, animated panel for the player you are fighting. v1.5 adds reach circles for you and your enemy, a glowing hitbox on your target, and colours that change depending on whether you are in reach. 100% client-side, fully configurable from Mod Menu.",
+  "authors": [
+    "DJxq"
+  ],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.targethud.TargetHudClient"
+    ],
+    "modmenu": [
+      "com.targethud.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "targethud.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "icon": "assets/targethud/icon.png"
+}
