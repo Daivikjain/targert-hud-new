@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -66,7 +66,7 @@ final class WorldOverlay {
 		var queue = context.commandQueue();
 
 		// ---- lines: hitbox, glow, circles (one submission)
-		queue.submitCustomGeometry(stack, RenderType.lines(), (pose, buf) -> {
+		queue.submitCustomGeometry(stack, RenderTypes.lines(), (pose, buf) -> {
 			Draw d = new Draw(pose, buf, cam);
 
 			if (cfg.hitboxEnabled) {
@@ -86,7 +86,7 @@ final class WorldOverlay {
 		if (cfg.hitboxEnabled && cfg.hitboxFill && cfg.hitboxFillAlpha > 0) {
 			AABB fillBox = targetBox.inflate(cfg.hitboxExpand / 100.0);
 			int fillColor = scaleAlpha(hitboxColor, (int) (cfg.hitboxFillAlpha * 2.55 * pulse));
-			queue.submitCustomGeometry(stack, RenderType.debugFilledBox(), (pose, buf) ->
+			queue.submitCustomGeometry(stack, RenderTypes.debugFilledBox(), (pose, buf) ->
 					fillBox(new Draw(pose, buf, cam), fillBox, fillColor));
 		}
 	}
